@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Bodhi ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ffd6e0,#ffeaf4,#fff0f5);
+    font-family: "Comic Sans MS", cursive;
+    overflow:hidden;
+}
+
+/* Center Box */
+.container{
+    text-align:center;
+    background: rgba(255,255,255,0.6);
+    padding:40px 60px;
+    border-radius:25px;
+    backdrop-filter: blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Text */
+h1{
+    font-size:40px;
+    color:#ff4d88;
+    margin-bottom:30px;
+}
+
+/* Buttons */
+button{
+    padding:14px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    margin:15px;
+    transition:0.2s;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:white;
+    position:absolute;
+}
+
+/* Message */
+#message{
+    display:none;
+    font-size:34px;
+    color:#ff2f75;
+    margin-top:25px;
+    animation:pop 0.7s ease;
+}
+
+@keyframes pop{
+    0%{transform:scale(0);}
+    100%{transform:scale(1);}
+}
+
+/* Butterflies */
+.butterfly{
+    position:fixed;
+    font-size:24px;
+    animation: float 10s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(110vh) translateX(0);
+    }
+    50%{
+        transform:translateY(50vh) translateX(40px);
+    }
+    100%{
+        transform:translateY(-10vh) translateX(-40px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Bodhi, will you be my Valentine? 🦋</h1>
+
+<button id="yes" onclick="yesClicked()">Yes 💖</button>
+<button id="no" onmouseover="moveButton()">No 😢</button>
+
+<div id="message">You just made my day the happiest ever 💞🦋</div>
+</div>
+
+<!-- butterflies -->
+<div class="butterfly" style="left:10%; animation-duration:9s;">🦋</div>
+<div class="butterfly" style="left:25%; animation-duration:12s;">🦋</div>
+<div class="butterfly" style="left:40%; animation-duration:8s;">🦋</div>
+<div class="butterfly" style="left:60%; animation-duration:11s;">🦋</div>
+<div class="butterfly" style="left:75%; animation-duration:10s;">🦋</div>
+<div class="butterfly" style="left:90%; animation-duration:13s;">🦋</div>
+
+<script>
+function yesClicked(){
+    document.getElementById("message").style.display="block";
+}
+
+function moveButton(){
+    let button=document.getElementById("no");
+
+    let x=Math.random()*(window.innerWidth-120);
+    let y=Math.random()*(window.innerHeight-60);
+
+    button.style.left=x+"px";
+    button.style.top=y+"px";
+}
+</script>
+
+</body>
+</html>
